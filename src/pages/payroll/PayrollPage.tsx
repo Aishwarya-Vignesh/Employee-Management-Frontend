@@ -134,8 +134,20 @@ export default function PayrollPage() {
   );
 }
 
+interface PayrollGenerateFormValues {
+  employeeId: string;
+  month: number;
+  year: number;
+}
 function GenerateForm({ employees, onSubmit, loading, onClose }: any) {
-  const { register, handleSubmit, formState: { errors } } = useForm({ defaultValues: { month: new Date().getMonth() + 1, year: new Date().getFullYear() } });
+  const { register, handleSubmit, formState: { errors } } =
+  useForm<PayrollGenerateFormValues>({
+    defaultValues: {
+      employeeId: '',
+      month: new Date().getMonth() + 1,
+      year: new Date().getFullYear()
+    }
+  });
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div>
