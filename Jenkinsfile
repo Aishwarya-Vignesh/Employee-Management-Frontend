@@ -2,6 +2,10 @@
 pipeline {
     agent any
 
+    tools {
+        nodejs 'NodeJS-20'
+    }
+
     stages {
         stage('Checkout') {
             steps {
@@ -11,20 +15,20 @@ pipeline {
 
         stage('Check Node and NPM') {
             steps {
-                bat 'node -v'
-                bat 'npm -v'
+                sh 'node -v'
+                sh 'npm -v'
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                bat 'npm ci'
+                sh 'npm ci'
             }
         }
 
         stage('Build Frontend') {
             steps {
-                bat 'npm run build'
+                sh 'npm run build'
             }
         }
 
